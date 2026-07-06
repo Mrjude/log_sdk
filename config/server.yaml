@@ -1,0 +1,19 @@
+# =============== Server 配置示例 ===============
+host: "0.0.0.0"
+port: 9500
+
+# 鉴权 token 白名单（Agent 在 X-Log-Token 头带上其中之一）
+tokens:
+  - "change-me-please"
+
+# 日志落盘存储目录
+# 实际路径 = {storage_dir}/{service}/{host}/{YYYY-MM-DD}.log
+storage_dir: "./log_storage"
+
+# 单个日志文件最大字节数，超出滚动为 .1 / .2 / ...
+rotate_max_bytes: 104857600     # 100MB
+
+# 服务端自身运行日志
+logging:
+  level: "INFO"
+  file: "./log_storage/_server.log"

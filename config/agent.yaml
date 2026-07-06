@@ -1,0 +1,58 @@
+# =============== Agent 配置示例 ===============
+# 该主机的标识（会随每条日志上报）
+host: "worker-01"
+
+# 业务/服务名（可用于服务端归档目录）
+service: "log-service"
+
+# 中心服务端地址
+server:
+  url: "http://127.0.0.1:9500/ingest"
+  token: "change-me-please"
+  # 单次请求超时（秒）
+  timeout: 10
+  # 是否 gzip 压缩上传
+  gzip: true
+  # 失败重试次数（超出后落盘 pending，等待下轮补传）
+  max_retries: 3
+  # 首次退避秒数，之后指数增长（1s -> 2s -> 4s ...）
+  backoff_base: 1.0
+
+# 采集源，可配置多个
+sources:
+  - name: "qwen"
+    # 目录（会递归监控子目录）
+    path: "/data/songzb/project/chatglm-proj/baichuan-finetune/线上日志"
+    # 支持的文件通配（glob，多个用列表）
+    patterns: ["*.log", "nohup_*.log"]
+    # 是否递归子目录
+    recursive: true
+
+  # - name: "nginx"
+  #   path: "/var/log/nginx"
+  #   patterns: ["access.log", "error.log"]
+  #   recursive: false
+
+# 采集参数
+collector:
+  # 每个批次最多行数
+  batch_max_lines: 500
+  # 每个批次最大字节数
+  batch_max_bytes: 524288       # 512KB
+  # 批次凑不齐时的最大等待秒数
+  flush_interval: 2.0
+  # 单行最大长度（超出截断，避免超大行拖慢上传）
+  max_line_bytes: 65536
+  # 轮询兜底扫描间隔（秒），补捕 watchdog 可能漏掉的事件
+  poll_interval: 3.0
+  # 首次发现新文件时是否从头读；false 则从末尾开始（tail 模式）
+  read_from_beginning_for_new_file: true
+
+# 状态与本地队列（Agent 自身元数据）
+state:
+  dir: "./log_agent_state"
+
+# Agent 自身日志
+logging:
+  level: "INFO"
+  file: "./log_agent_state/agent.log"

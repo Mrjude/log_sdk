@@ -1,0 +1,8 @@
+.idea/modules.xml
+.idea/misc.xml
+.idea/kicp-ner-unified-system.iml
+.idea/inspectionProfiles/profiles_settings.xml
+.idea/inspectionProfiles/Project_Default.xml
+log_storage
+log_agent_state
+.git
